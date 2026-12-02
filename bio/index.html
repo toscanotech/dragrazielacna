@@ -15,6 +15,8 @@ h1{margin:18px 0 2px;font-size:clamp(38px,9vw,48px);line-height:1.13}
 .links{display:grid;gap:12px}
 .bio-link{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 21px;min-height:54px;border:1px solid #dbcba9;border-radius:14px;background:var(--cream);color:var(--ink);text-decoration:none;text-align:left;font-size:17px;font-weight:600}
 .bio-link:hover{background:#f4e9d9}.bio-link:last-child{background:var(--gold)}.bio-link svg{width:21px;height:21px;flex:none}.arrow{font-size:22px;line-height:1}
+body { display:flex; flex-direction:column; }
+footer { margin-top:auto; padding:20px 5%; color:var(--ink); }
 </style></head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -31,6 +33,7 @@ h1{margin:18px 0 2px;font-size:clamp(38px,9vw,48px);line-height:1.13}
 <a class="bio-link" href="/#consultas">Consultas online <span class="arrow" aria-hidden="true">›</span></a>
 <button class="bio-link" type="button" data-contact aria-haspopup="dialog">WhatsApp <svg aria-hidden="true"><use href="#whatsapp"/></svg></button>
 </div></main>
+<footer><p>© 2026 Dra. Graziela Chiarelli Nale de Almeida</p><p style="margin-top:.5rem"><small>Desenvolvido por <a href="https://toscanotech.com.br/">ToscanoTech</a></small></p></footer>
 <dialog aria-labelledby="title"><button class="close" aria-label="Fechar formulário">×</button><p class="eyebrow">WhatsApp</p><h2 id="title">Fale com a <em>doutora</em></h2><form><label>Seu nome<input name="nome" required maxlength="100" autocomplete="given-name"></label><label>Tipo de serviço<select name="servico" required><option value="">Selecione uma opção</option><option>Consulta online</option><option>Emagrecimento</option><option>Diabetes</option><option>Doenças da tireoide</option><option>Dislipidemias</option><option>Outro assunto</option></select></label><label>Comentário (opcional)<textarea name="obs" maxlength="600" rows="2" placeholder="Por exemplo, sua preferência de horário"></textarea></label><button class="primary" type="submit">Enviar pelo WhatsApp ↗</button></form></dialog>
 <script>
 const dialog = document.querySelector('dialog');
