@@ -47,12 +47,18 @@ form.addEventListener('submit', event => {
   destination.searchParams.set('text', message);
   window.location.assign(destination.href);
 });
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('enter');
       observer.unobserve(entry.target);
     }
   }));
-  document.querySelectorAll('article,.about img,.social img').forEach(el => observer.observe(el));
+  const revealElements = [
+    '.intro > *', '.portrait', '.portrait-message',
+    '.areas .eyebrow', '.areas h2', '.areas article',
+    '.about img', '.about > div > *',
+    '.booking .wrap > div > *', '.social img', '.social > div > *'
+  ].join(', ');
+  document.querySelectorAll(revealElements).forEach(element => observer.observe(element));
 }
